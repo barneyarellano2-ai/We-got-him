@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roblox Condo Games</title>
+
+<!-- Cute Girly Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Nunito', sans-serif;
+        overflow-x: hidden;
+        color: #ff69b4;
+    }
+
+    /* Animated Moving Background */
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0; left: 0;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, #ffb6e6, #ffcce6, #ffd6f3, #ffe6ff);
+        animation: moveBg 12s linear infinite;
+        z-index: -1;
+    }
+    @keyframes moveBg {
+        0% { transform: translate(0,0); }
+        50% { transform: translate(-20%, -20%); }
+        100% { transform: translate(0,0); }
+    }
+
+    header {
+        text-align: center;
+        padding-top: 10px;
+        font-family: 'Pacifico', cursive;
+        font-size: 3rem;
+    }
+
+    /* Animated Logo */
+    .logo {
+        width: 130px;
+        display: block;
+        margin: 0 auto;
+        animation: bounce 2.5s infinite ease-in-out, glow 2s infinite alternate;
+        filter: drop-shadow(0px 0px 10px #ff7be4);
+    }
+
+    @keyframes bounce {
+        0%   { transform: translateY(0); }
+        50%  { transform: translateY(-15px); }
+        100% { transform: translateY(0); }
+    }
+
+    @keyframes glow {
+        from { filter: drop-shadow(0 0 5px #ff93e6); }
+        to   { filter: drop-shadow(0 0 18px #ff3dd1); }
+    }
+
+    .container {
+        text-align: center;
+        margin-top: 35px;
+    }
+
+    .btn-game {
+        display: inline-block;
+        margin: 20px;
+        padding: 15px 30px;
+        background: #ff7dc8;
+        border-radius: 25px;
+        color: white;
+        font-size: 1.2rem;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+    .btn-game:hover {
+        transform: scale(1.12);
+        background: #ff52b6;
+    }
+
+    /* Floating Hearts */
+    .heart {
+        position: fixed;
+        bottom: -10px;
+        font-size: 25px;
+        animation: floatUp 6s linear infinite;
+        opacity: 0.8;
+    }
+    @keyframes floatUp {
+        0% { transform: translateY(0) scale(1); opacity: 1; }
+        100% { transform: translateY(-120vh) scale(1.5); opacity: 0; }
+    }
+
+    /* Popup Rules */
+    #rulesPopup {
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        width: 300px;
+        text-align: center;
+        box-shadow: 0 0 15px rgba(255,0,200,0.4);
+        font-size: 1.1rem;
+    }
+    #closePopup {
+        background: #ff7dc8;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 15px;
+        border: none;
+        cursor: pointer;
+    }
+</style>
+
+</head>
+<body>
+
+<!-- Music autoplay -->
+<audio autoplay loop>
+    <source src="https://www.computerhope.com/jargon/m/example.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ✅ Animated Logo -->
+<img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Roblox_logo_2022.png" alt="Game Logo">
+
+<header>💖 Roblox Condo Games 💖</header>
+
+<div class="container" id="games">
+    <h2 style="font-family: 'Pacifico', cursive;">✨ Play Condo Games ✨</h2>
+
+    <!-- Replace # with Roblox links -->
+    <a class="btn-game" href="https://roblox.com.py/games/76106209840076/Weird-Neko-Untitled-Game?privateServerLinkCode=56987585516370817668187404461166" target="_blank">Best Game (Original)</a>
+    <a class="btn-game" href="https://roblox.com.py/games/90260166986922/Neko-Outbreak-63?privateServerLinkCode=56987585516370817668187404461166" target="_blank">Big Server (Overcrowded)</a>
+    <a class="btn-game" href="https://roblox.com.py/games/14968620152/Ro63?privateServerLinkCode=56987585516370817668187404461166" target="_blank">2 Player Game</a>
+</div>
+
+<!-- Game Rules Popup -->
+<div id="rulesPopup">
+    <h3>Game Rules</h3>
+    <p>No trolling 💖<br>No griefing 💖<br>Have fun & be cute 💖</p>
+    <button id="closePopup">Close</button>
+</div>
+
+<script>
+    // Floating hearts
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💗";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 7000);
+    }, 500);
+
+    // Popup rules on load
+    window.onload = function() {
+        document.getElementById("rulesPopup").style.display = "block";
+    };
+    document.getElementById("closePopup").onclick = function() {
+        document.getElementById("rulesPopup").style.display = "none";
+    };
+</script>
+
+</body>
+</html>
